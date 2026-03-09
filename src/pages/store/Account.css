@@ -1,0 +1,586 @@
+.account-page {
+    padding: 48px 0;
+    min-height: 60vh;
+}
+
+.account-page h1 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 32px;
+}
+
+.account-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+/* Profile card */
+.account-profile {
+    text-align: center;
+    padding: 32px 24px;
+    background: var(--white);
+    border: 1px solid var(--gold-muted);
+    border-radius: 0;
+}
+
+.account-avatar {
+    width: 72px;
+    height: 72px;
+    background: var(--dark);
+    color: var(--gold);
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    font-family: var(--font-display);
+    font-weight: 300;
+    margin: 0 auto 16px;
+    border: 1px solid var(--gold-muted);
+}
+
+.account-profile h2 {
+    font-size: 1.25rem;
+    font-weight: 300;
+    margin-bottom: 4px;
+}
+
+.account-email {
+    font-size: 0.8125rem;
+    color: var(--silver-400);
+    margin-bottom: 12px;
+}
+
+.account-role-badge {
+    display: inline-block;
+    font-size: 0.5625rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 400;
+    padding: 5px 14px;
+    border-radius: 0;
+    background: rgba(201, 168, 76, 0.08);
+    color: var(--gold);
+    border: 1px solid var(--gold-muted);
+}
+
+/* Action cards */
+.account-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.account-action-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--white);
+    border: 1px solid var(--gold-muted);
+    border-radius: 0;
+    cursor: pointer;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    text-align: left;
+    width: 100%;
+}
+
+.account-action-card:hover {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-gold);
+}
+
+.account-action-card svg {
+    color: var(--gold);
+    flex-shrink: 0;
+}
+
+.account-action-card h3 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.account-action-card p {
+    font-size: 0.8125rem;
+    color: var(--silver-400);
+}
+
+.account-action-logout svg {
+    color: var(--status-danger);
+}
+
+.account-action-logout:hover {
+    border-color: var(--status-danger);
+}
+
+/* ═══════════ LOYALTY CARD ═══════════ */
+.loyalty-card {
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--gold-muted);
+    grid-column: 1 / -1;
+    order: -1;
+}
+
+.loyalty-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.loyalty-card-header h3 {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 400;
+}
+
+.loyalty-loading {
+    font-size: 0.875rem;
+    color: var(--silver-400);
+}
+
+.loyalty-balance-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.loyalty-balance {
+    display: flex;
+    flex-direction: column;
+}
+
+.loyalty-balance-value {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.loyalty-balance-label {
+    font-size: 0.75rem;
+    color: var(--silver-400);
+    margin-top: 4px;
+}
+
+.loyalty-balance-worth {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    color: var(--silver-500);
+    padding: 8px 14px;
+    background: var(--silver-50);
+    border-radius: 2px;
+}
+
+/* Tier section */
+.loyalty-tier-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.loyalty-tier-badge {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 2px;
+    white-space: nowrap;
+}
+
+.loyalty-tier-progress {
+    flex: 1;
+}
+
+.loyalty-progress-bar {
+    height: 6px;
+    background: var(--silver-100);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.loyalty-progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.6s ease;
+}
+
+.loyalty-progress-text {
+    font-size: 0.6875rem;
+    color: var(--silver-400);
+}
+
+/* Stats */
+.loyalty-stats {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--silver-100);
+}
+
+.loyalty-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    color: var(--silver-500);
+}
+
+/* History */
+.loyalty-history h4 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--silver-400);
+    margin-bottom: 10px;
+}
+
+.loyalty-history-entry {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    font-size: 0.8125rem;
+}
+
+.loyalty-history-entry+.loyalty-history-entry {
+    border-top: 1px solid var(--silver-50);
+}
+
+.loyalty-history-date {
+    font-size: 0.75rem;
+    color: var(--silver-400);
+    min-width: 50px;
+}
+
+.loyalty-history-note {
+    flex: 1;
+    color: var(--silver-500);
+    font-size: 0.75rem;
+}
+
+.loyalty-history-points {
+    font-weight: 700;
+}
+
+.loyalty-history-points.earned {
+    color: var(--status-success, #16a34a);
+}
+
+.loyalty-history-points.redeemed {
+    color: var(--status-warning, #f59e0b);
+}
+
+/* Empty state */
+.loyalty-empty {
+    text-align: center;
+    padding: 16px 0;
+}
+
+.loyalty-empty p {
+    font-size: 0.875rem;
+    color: var(--silver-500);
+}
+
+.loyalty-empty-sub {
+    font-size: 0.75rem;
+    color: var(--silver-400);
+    margin-top: 4px;
+}
+
+/* My Orders page */
+.my-orders-page {
+    padding: 48px 0;
+    min-height: 60vh;
+}
+
+.my-orders-page h1 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 32px;
+}
+
+.my-orders-empty {
+    text-align: center;
+    padding: 64px 24px;
+    color: var(--silver-400);
+}
+
+.my-orders-empty svg {
+    margin-bottom: 16px;
+    opacity: 0.4;
+}
+
+.my-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.my-order-card {
+    background: var(--white);
+    border: 1px solid var(--gold-muted);
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.my-order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: var(--silver-50);
+    border-bottom: 1px solid var(--gold-muted);
+}
+
+.my-order-id {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.my-order-date {
+    font-size: 0.8125rem;
+    color: var(--silver-400);
+}
+
+.my-order-items {
+    padding: 16px 20px;
+}
+
+.my-order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 0.875rem;
+}
+
+.my-order-item+.my-order-item {
+    border-top: 1px solid var(--silver-50);
+}
+
+.my-order-item-name {
+    font-weight: 500;
+}
+
+.my-order-item-qty {
+    color: var(--silver-400);
+    font-size: 0.8125rem;
+}
+
+.my-order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    border-top: 1px solid var(--gold-muted);
+    background: var(--silver-50);
+}
+
+.my-order-total {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* Loyalty points display on orders */
+.my-order-loyalty {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 20px;
+    background: rgba(22, 163, 74, 0.04);
+    border-top: 1px solid var(--silver-100);
+    flex-wrap: wrap;
+}
+
+.my-order-points-earned {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #16a34a;
+}
+
+.my-order-points-redeemed {
+    font-size: 0.75rem;
+    color: #f59e0b;
+    font-weight: 500;
+}
+
+.my-order-invoice-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    background: var(--dark);
+    color: var(--cream);
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    transition: opacity var(--transition-fast);
+}
+
+.my-order-invoice-btn:hover {
+    opacity: 0.85;
+}
+
+/* Order footer actions */
+.my-order-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Cancel order button */
+.my-order-cancel-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    background: transparent;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 0;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.my-order-cancel-btn:hover {
+    background: #fef2f2;
+    border-color: #dc2626;
+}
+
+.my-order-cancel-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Cancel Confirmation Modal */
+.cancel-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: fadeIn 0.2s ease;
+}
+
+.cancel-modal {
+    background: var(--white);
+    padding: 32px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    border: 1px solid var(--gold-muted);
+    animation: slideUp 0.25s ease;
+}
+
+.cancel-modal-icon {
+    color: #dc2626;
+    margin-bottom: 12px;
+}
+
+.cancel-modal h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.cancel-modal p {
+    font-size: 0.875rem;
+    color: var(--silver-400);
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.cancel-modal-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.cancel-modal-btn {
+    flex: 1;
+    padding: 10px 16px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: opacity var(--transition-fast);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.cancel-modal-btn:hover {
+    opacity: 0.85;
+}
+
+.cancel-modal-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cancel-modal-btn-no {
+    background: var(--silver-50);
+    color: var(--dark);
+    border: 1px solid var(--gold-muted);
+}
+
+.cancel-modal-btn-yes {
+    background: #dc2626;
+    color: #fff;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .account-grid {
+        grid-template-columns: 1fr;
+    }
+}

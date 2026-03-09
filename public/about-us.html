@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us — Radha Velli Mahaal | Perundurai's Finest Silver Jewellery</title>
+    <meta name="description"
+        content="Radha Velli Mahaal — Perundurai's finest silver jewellery store. Pure silver jewellery, vessels, and custom orders. 5.0★ Google Rating. Open 7 days.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        /* ═══════════ DESIGN SYSTEM ═══════════ */
+        :root {
+            --silver-50: #f8f9fb;
+            --silver-100: #f0f2f5;
+            --silver-200: #e2e6ed;
+            --silver-400: #9aa3b2;
+            --silver-600: #5c677d;
+            --silver-900: #1a1f2e;
+            --white: #ffffff;
+            --accent-silver: #c0c8d8;
+            --accent-contrast: #1a1f2e;
+            --gradient-hero: linear-gradient(160deg, #ffffff 0%, #f0f2f5 60%, #dde2ea 100%);
+            --gradient-silver: linear-gradient(135deg, #f8f9fb 0%, #c0c8d8 100%);
+            --tier-gold: #b8860b;
+            --font-display: 'Barlow Condensed', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--white);
+            color: var(--accent-contrast);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        @media (max-width: 767px) {
+            .container {
+                padding: 0 16px;
+            }
+        }
+
+        /* ═══════════ SECTION 1: NAVBAR ═══════════ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: var(--white);
+            border-bottom: 1px solid var(--silver-200);
+            z-index: 100;
+            transition: box-shadow 250ms ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .navbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .navbar-logo {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .navbar-brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.125rem;
+            color: var(--accent-contrast);
+            letter-spacing: 0.04em;
+            line-height: 1.1;
+        }
+
+        .navbar-subtitle {
+            font-family: var(--font-body);
+            font-weight: 300;
+            font-size: 0.75rem;
+            color: var(--silver-400);
+        }
+
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .navbar-links a {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 0.8125rem;
+            color: var(--silver-600);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            transition: color 150ms;
+        }
+
+        .navbar-links a:hover {
+            color: var(--accent-contrast);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 20px;
+            font-family: var(--font-body);
+            font-size: 0.8125rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-radius: 2px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 200ms ease;
+        }
+
+        .btn-primary {
+            background: var(--accent-contrast);
+            color: var(--white);
+            border-color: var(--accent-contrast);
+        }
+
+        .btn-primary:hover {
+            background: #2d3548;
+            border-color: #2d3548;
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--accent-contrast);
+            border-color: var(--silver-200);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-contrast);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--accent-contrast);
+            margin: 5px 0;
+            transition: all 200ms;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--silver-200);
+            padding: 16px 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            z-index: 99;
+        }
+
+        .mobile-menu.open {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 12px 0;
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 0.9375rem;
+            color: var(--silver-600);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-bottom: 1px solid var(--silver-100);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent-contrast);
+        }
+
+        @media (max-width: 767px) {
+            .navbar-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .navbar-inner {
+                padding: 0 16px;
+            }
+        }
+
+        /* ═══════════ SECTION 2: HERO ═══════════ */
+        .hero {
+            min-height: 520px;
+            background: var(--gradient-hero);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            border: 1px solid var(--silver-200);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 340px;
+            height: 340px;
+            border: 1px solid var(--accent-silver);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            color: var(--silver-400);
+            letter-spacing: 0.2em;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .hero-heading {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 5rem;
+            line-height: 0.95;
+            color: var(--accent-contrast);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero-heading .word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-sub {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 1rem;
+            color: var(--silver-600);
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Hero stats */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border: 1px solid var(--silver-200);
+            border-radius: 2px;
+            overflow: hidden;
+            background: var(--white);
+        }
+
+        .hero-stat {
+            padding: 32px 28px;
+            border-bottom: 1px solid var(--silver-200);
+        }
+
+        .hero-stat:nth-child(odd) {
+            border-right: 1px solid var(--silver-200);
+        }
+
+        .hero-stat:last-child {
+            border-bottom: none;
+            border-right: none;
+        }
+
+        .hero-stat.wide {
+            grid-column: 1 / -1;
+            border-right: none;
+        }
+
+        .hero-stat-number {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 3.5rem;
+            line-height: 1;
+            color: var(--accent-contrast);
+        }
+
+        .hero-stat-label {
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--silver-400);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 1023px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-heading {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .hero {
+                padding: 100px 0 60px;
+                min-height: auto;
+            }
+
+            .hero-heading {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* ═══════════ SECTION 3: ABOUT STORY ═══════════ */
+        .about-story {
+            padding: 80px 0;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .section-label {
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            color: var(--silver-400);
+            letter-spacing: 0.2em;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .section-heading {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 3rem;
+            color: var(--accent-contrast);
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            line-height: 1;
+        }
+
+        .section-heading-centered {
+            text-align: center;
+        }
+
+        .story-para {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 1rem;
+            color: var(--silver-600);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Stats card */
+        .stats-card {
+            background: var(--white);
+            border: 1px solid var(--silver-200);
+            border-radius: 2px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-silver);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--silver-100);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon i {
+            width: 20px;
+            height: 20px;
+            color: var(--accent-contrast);
+        }
+
+        .stat-text-bold {
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: var(--accent-contrast);
+        }
+
+        .stat-text-small {
+            font-size: 0.75rem;
+            color: var(--silver-400);
+        }
+
+        .stats-divider {
+            border: none;
+            border-top: 1px solid var(--silver-200);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .stats-quote {
+            font-family: var(--font-body);
+            font-weight: 300;
+            font-style: italic;
+            font-size: 0.9375rem;
+            color: var(--silver-600);
+            border-left: 3px solid var(--accent-silver);
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .stats-quote-author {
+            display: block;
+            font-style: normal;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: var(--silver-400);
+            margin-top: 8px;
+        }
+
+        @media (max-width: 1023px) {
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                font-size: 2.25rem;
+            }
+        }
+
+        /* ═══════════ SECTION 4: WHAT WE OFFER ═══════════ */
+        .offers {
+            padding: 80px 0;
+            background: var(--silver-50);
+        }
+
+        .offers-heading {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .offer-card {
+            background: var(--white);
+            border: 1px solid var(--silver-200);
+            border-radius: 2px;
+            padding: 28px;
+            transition: transform 250ms ease, box-shadow 250ms ease;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+        }
+
+        .offer-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--silver-100);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .offer-icon i {
+            width: 24px;
+            height: 24px;
+            color: var(--accent-contrast);
+        }
+
+        .offer-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.125rem;
+            text-transform: uppercase;
+            color: var(--accent-contrast);
+            margin-bottom: 8px;
+        }
+
+        .offer-body {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 0.875rem;
+            color: var(--silver-600);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 1023px) {
+            .offers-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .offers-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .offer-card {
+                padding: 20px;
+            }
+        }
+
+        /* ═══════════ SECTION 5: REVIEWS ═══════════ */
+        .reviews {
+            padding: 80px 0;
+        }
+
+        .reviews-heading {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .reviews-sub {
+            text-align: center;
+            font-size: 0.9375rem;
+            color: var(--silver-600);
+            margin-bottom: 48px;
+        }
+
+        .reviews-sub .star {
+            color: var(--tier-gold);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .review-card {
+            background: var(--white);
+            border: 1px solid var(--silver-200);
+            border-radius: 2px;
+            padding: 28px;
+        }
+
+        .review-stars {
+            color: var(--tier-gold);
+            font-size: 1rem;
+            margin-bottom: 14px;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            font-family: var(--font-body);
+            font-weight: 300;
+            font-style: italic;
+            font-size: 0.9375rem;
+            color: var(--silver-600);
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .review-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .review-author {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.8125rem;
+            color: var(--accent-contrast);
+        }
+
+        .review-source {
+            display: inline-block;
+            background: var(--silver-100);
+            font-size: 0.625rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--silver-600);
+            padding: 3px 8px;
+            border-radius: 2px;
+        }
+
+        @media (max-width: 767px) {
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ═══════════ SECTION 6: VISIT US ═══════════ */
+        .visit {
+            padding: 80px 0;
+            background: var(--silver-50);
+        }
+
+        .visit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .visit-card {
+            background: var(--white);
+            border: 1px solid var(--silver-200);
+            border-radius: 2px;
+            padding: 32px;
+        }
+
+        .visit-heading {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 2.25rem;
+            text-transform: uppercase;
+            color: var(--accent-contrast);
+            margin-bottom: 24px;
+            line-height: 1;
+        }
+
+        .visit-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .visit-detail i {
+            width: 20px;
+            height: 20px;
+            color: var(--accent-contrast);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .visit-detail-text {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 0.9375rem;
+            color: var(--silver-600);
+        }
+
+        .visit-detail-text a {
+            color: var(--accent-contrast);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-weight: 500;
+        }
+
+        .visit-detail-text a:hover {
+            text-decoration: underline;
+        }
+
+        .visit-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .visit-map {
+            border: 1px solid var(--silver-200);
+            border-radius: 2px;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .visit-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 1023px) {
+            .visit-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ═══════════ SECTION 7: FOOTER ═══════════ */
+        .footer {
+            background: var(--silver-900);
+            color: var(--white);
+            padding: 60px 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+        }
+
+        .footer-brand-name {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .footer-brand-tamil {
+            font-family: var(--font-body);
+            font-weight: 300;
+            font-size: 0.8125rem;
+            color: var(--silver-400);
+            margin-bottom: 8px;
+        }
+
+        .footer-tagline {
+            font-family: var(--font-body);
+            font-weight: 300;
+            font-size: 0.875rem;
+            color: var(--silver-400);
+        }
+
+        .footer-section-label {
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            color: var(--silver-400);
+            letter-spacing: 0.15em;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 0.875rem;
+            color: var(--silver-400);
+            text-decoration: none;
+            transition: color 150ms;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 0.875rem;
+            color: var(--silver-400);
+        }
+
+        .footer-contact-item i {
+            width: 16px;
+            height: 16px;
+            color: var(--silver-400);
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--silver-600);
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-body);
+            font-weight: 300;
+            font-size: 0.75rem;
+            color: var(--silver-400);
+        }
+
+        @media (max-width: 767px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+
+        /* ═══════════ SCROLL REVEAL ═══════════ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 350ms ease-out, transform 350ms ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 400ms ease-out, transform 400ms ease-out;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Stagger for review cards */
+        .review-card:nth-child(1) {
+            transition-delay: 0ms;
+        }
+
+        .review-card:nth-child(2) {
+            transition-delay: 100ms;
+        }
+
+        .review-card:nth-child(3) {
+            transition-delay: 200ms;
+        }
+
+        .offer-card:nth-child(1) {
+            transition-delay: 0ms;
+        }
+
+        .offer-card:nth-child(2) {
+            transition-delay: 80ms;
+        }
+
+        .offer-card:nth-child(3) {
+            transition-delay: 160ms;
+        }
+
+        .offer-card:nth-child(4) {
+            transition-delay: 240ms;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════ SECTION 1: NAVBAR ═══════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="http://localhost:5173" class="navbar-brand">
+                <img src="assets/logo.png" alt="Radha Velli Mahaal Logo" class="navbar-logo"
+                    onerror="this.style.display='none'">
+                <div class="navbar-brand-text">
+                    <span class="navbar-title">RADHA VELLI MAHAAL</span>
+                    <span class="navbar-subtitle">ராதா வெள்ளி மஹால்</span>
+                </div>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="http://localhost:5173">Home</a></li>
+                <li><a href="http://localhost:5173/catalog">Catalog</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="http://localhost:5173" class="btn btn-primary">Visit Store</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="http://localhost:5173">Home</a>
+        <a href="http://localhost:5173/catalog">Catalog</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="http://localhost:5173" style="color:var(--accent-contrast);font-weight:700;">Visit Store →</a>
+    </div>
+
+    <!-- ═══════════ SECTION 2: HERO ═══════════ -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-eyebrow">ESTABLISHED IN PERUNDURAI</div>
+                    <h1 class="hero-heading" id="heroHeading">
+                        <span class="word">CRAFTING</span> <span class="word">SILVER</span><br>
+                        <span class="word">STORIES</span> <span class="word">SINCE</span><br>
+                        <span class="word">GENERATIONS</span>
+                    </h1>
+                    <p class="hero-sub">132, Kunnathur Nall Road, Perundurai — Open every day, 9AM to 8:30PM</p>
+                    <div class="hero-cta">
+                        <a href="tel:+919865723388" class="btn btn-primary">📞 Call Us Now</a>
+                        <a href="https://maps.google.com/?q=132+Kunnathur+Nall+Road+Perundurai+Tamil+Nadu+638052"
+                            target="_blank" class="btn btn-secondary">Get Directions</a>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number"><span class="counter" data-target="5.0">0</span>★</div>
+                        <div class="hero-stat-label">Google Rating</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number"><span class="counter" data-target="7">0</span> Days</div>
+                        <div class="hero-stat-label">A Week Open</div>
+                    </div>
+                    <div class="hero-stat wide">
+                        <div class="hero-stat-number">#<span class="counter" data-target="1">0</span> Silver Store</div>
+                        <div class="hero-stat-label">In Perundurai</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ SECTION 3: ABOUT STORY ═══════════ -->
+    <section class="about-story" id="about">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-text reveal">
+                    <div class="section-label">OUR STORY</div>
+                    <h2 class="section-heading">MORE THAN A JEWELLERY STORE</h2>
+                    <p class="story-para">Radha Velli Mahaal was born from a deep love for silver — its purity, its
+                        tradition, and its timeless beauty. Located in the heart of Perundurai at 132, Kunnathur Nall
+                        Road, we have built our reputation one piece at a time, earning the trust of families across the
+                        region.</p>
+                    <p class="story-para">We specialise exclusively in silver — from delicate daily-wear jewellery to
+                        grand ceremonial pieces, from intricately crafted wearables to traditional silver vessels. Every
+                        item in our store reflects our commitment to quality, authenticity, and craftsmanship.</p>
+                    <p class="story-para">What sets us apart is our belief that jewellery should be personal. That is
+                        why we offer fully customisable silver pieces — crafted to your exact design, size, and
+                        specification. Walk in with an idea. Walk out with a masterpiece.</p>
+                </div>
+                <div class="stats-card reveal">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-icon"><i data-lucide="star"></i></div>
+                            <div>
+                                <div class="stat-text-bold">5.0 / 5 Rating</div>
+                                <div class="stat-text-small">Google Verified</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon"><i data-lucide="map-pin"></i></div>
+                            <div>
+                                <div class="stat-text-bold">Perundurai's Own</div>
+                                <div class="stat-text-small">Local since generations</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon"><i data-lucide="clock"></i></div>
+                            <div>
+                                <div class="stat-text-bold">Open 7 Days</div>
+                                <div class="stat-text-small">9 AM – 8:30 PM</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon"><i data-lucide="sparkles"></i></div>
+                            <div>
+                                <div class="stat-text-bold">Custom Orders</div>
+                                <div class="stat-text-small">Your design, our craft</div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="stats-divider">
+                    <blockquote class="stats-quote">
+                        "Unique collection in both silver wearables and vessels"
+                        <span class="stats-quote-author">— Google Review, Verified Customer</span>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ SECTION 4: WHAT WE OFFER ═══════════ -->
+    <section class="offers">
+        <div class="container">
+            <div class="offers-heading">
+                <h2 class="section-heading section-heading-centered reveal">WHAT WE OFFER</h2>
+            </div>
+            <div class="offers-grid">
+                <div class="offer-card reveal">
+                    <div class="offer-icon"><i data-lucide="gem"></i></div>
+                    <div class="offer-title">SILVER JEWELLERY</div>
+                    <div class="offer-body">Rings, necklaces, bangles, earrings, anklets, pendants, chains — crafted in
+                        92.5 and 99.9 purity silver.</div>
+                </div>
+                <div class="offer-card reveal">
+                    <div class="offer-icon"><i data-lucide="package"></i></div>
+                    <div class="offer-title">SILVER VESSELS</div>
+                    <div class="offer-body">Traditional silver vessels and puja items — built to last generations and
+                        passed down as heirlooms.</div>
+                </div>
+                <div class="offer-card reveal">
+                    <div class="offer-icon"><i data-lucide="pencil"></i></div>
+                    <div class="offer-title">CUSTOM ORDERS</div>
+                    <div class="offer-body">Bring your design, sketch, or idea. We craft it in silver — your exact size,
+                        weight, and finish.</div>
+                </div>
+                <div class="offer-card reveal">
+                    <div class="offer-icon"><i data-lucide="sparkles"></i></div>
+                    <div class="offer-title">DAILY WEAR</div>
+                    <div class="offer-body">Lightweight, comfortable silver pieces designed for everyday elegance.
+                        Durable and tarnish-resistant.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ SECTION 5: CUSTOMER REVIEWS ═══════════ -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-heading reviews-heading reveal">WHAT OUR CUSTOMERS SAY</h2>
+            <p class="reviews-sub reveal">5.0 <span class="star">★★★★★</span> on Google — Verified Reviews</p>
+            <div class="reviews-grid">
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Great store which has more collections across Perundurai. Truly the best
+                        place for silver in this area."</p>
+                    <div class="review-footer">
+                        <span class="review-author">Verified Customer</span>
+                        <span class="review-source">GOOGLE</span>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Fantabulous collection across Perundurai. Loved the way the owner presents
+                        the products. Highly recommended."</p>
+                    <div class="review-footer">
+                        <span class="review-author">Verified Customer</span>
+                        <span class="review-source">GOOGLE</span>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Unique collection in both silver wearables and vessels. Customisable
+                        products are available too. Loved it."</p>
+                    <div class="review-footer">
+                        <span class="review-author">Verified Customer</span>
+                        <span class="review-source">GOOGLE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ SECTION 6: VISIT US ═══════════ -->
+    <section class="visit" id="contact">
+        <div class="container">
+            <div class="visit-grid">
+                <div class="visit-card reveal">
+                    <h2 class="visit-heading">VISIT US IN PERSON</h2>
+                    <div class="visit-detail">
+                        <i data-lucide="map-pin"></i>
+                        <div class="visit-detail-text">132, Kunnathur Nall Road, Perundurai, Tamil Nadu – 638052</div>
+                    </div>
+                    <div class="visit-detail">
+                        <i data-lucide="phone"></i>
+                        <div class="visit-detail-text"><a href="tel:+919865723388">+91 98657 23388</a></div>
+                    </div>
+                    <div class="visit-detail">
+                        <i data-lucide="clock"></i>
+                        <div class="visit-detail-text">Monday – Sunday: 9:00 AM – 8:30 PM</div>
+                    </div>
+                    <div class="visit-detail">
+                        <i data-lucide="star"></i>
+                        <div class="visit-detail-text">5.0 / 5 Google Rating (10 reviews)</div>
+                    </div>
+                    <div class="visit-buttons">
+                        <a href="tel:+919865723388" class="btn btn-primary btn-full">📞 Call +91 98657 23388</a>
+                        <a href="https://maps.google.com/?q=132+Kunnathur+Nall+Road+Perundurai+Tamil+Nadu+638052"
+                            target="_blank" class="btn btn-secondary btn-full">📍 Get Directions</a>
+                    </div>
+                </div>
+                <div class="visit-map reveal-right">
+                    <iframe src="https://maps.google.com/maps?q=11.2775377,77.5829927&z=16&output=embed" allowfullscreen
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ SECTION 7: FOOTER ═══════════ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand-name">RADHA VELLI MAHAAL</div>
+                    <div class="footer-brand-tamil">ராதா வெள்ளி மஹால்</div>
+                    <div class="footer-tagline">Perundurai's Finest Silver Jewellery</div>
+                </div>
+                <div>
+                    <div class="footer-section-label">QUICK LINKS</div>
+                    <ul class="footer-links">
+                        <li><a href="http://localhost:5173">Home</a></li>
+                        <li><a href="http://localhost:5173/catalog">Catalog</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="http://localhost:5173/catalog">Custom Orders</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-section-label">CONTACT US</div>
+                    <div class="footer-contact-item">
+                        <i data-lucide="map-pin"></i>
+                        <span>132, Kunnathur Nall Road, Perundurai – 638052</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i data-lucide="phone"></i>
+                        <span>+91 98657 23388</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i data-lucide="clock"></i>
+                        <span>Open 9:00 AM – 8:30 PM, All 7 Days</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Radha Velli Mahaal. All rights reserved.</span>
+                <span>Crafted with ♥ in Perundurai</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>
+        /* ═══════════ INIT LUCIDE ICONS ═══════════ */
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.lucide) lucide.createIcons();
+        });
+
+        /* ═══════════ NAVBAR SCROLL SHADOW ═══════════ */
+        window.addEventListener('scroll', function () {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        /* ═══════════ HAMBURGER MENU ═══════════ */
+        document.getElementById('hamburger').addEventListener('click', function () {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        });
+
+        /* Close mobile menu on link click */
+        document.querySelectorAll('#mobileMenu a').forEach(function (a) {
+            a.addEventListener('click', function () {
+                document.getElementById('mobileMenu').classList.remove('open');
+            });
+        });
+
+        /* ═══════════ HERO HEADING STAGGER ═══════════ */
+        document.querySelectorAll('.hero-heading .word').forEach(function (word, i) {
+            setTimeout(function () {
+                word.style.transition = 'opacity 400ms ease, transform 400ms ease';
+                word.style.opacity = '1';
+                word.style.transform = 'translateY(0)';
+            }, 200 + i * 80);
+        });
+
+        /* ═══════════ COUNTER ANIMATION ═══════════ */
+        document.querySelectorAll('.counter').forEach(function (el) {
+            var target = parseFloat(el.dataset.target);
+            var isFloat = target % 1 !== 0;
+            var duration = 1200;
+            var start = performance.now();
+
+            function update(now) {
+                var elapsed = now - start;
+                var progress = Math.min(elapsed / duration, 1);
+                // Ease out cubic
+                var ease = 1 - Math.pow(1 - progress, 3);
+                var current = ease * target;
+                el.textContent = isFloat ? current.toFixed(1) : Math.round(current);
+                if (progress < 1) requestAnimationFrame(update);
+            }
+
+            requestAnimationFrame(update);
+        });
+
+        /* ═══════════ SCROLL REVEAL (INTERSECTION OBSERVER) ═══════════ */
+        var revealElements = document.querySelectorAll('.reveal, .reveal-right');
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        revealElements.forEach(function (el) { observer.observe(el); });
+    </script>
+</body>
+
+</html>

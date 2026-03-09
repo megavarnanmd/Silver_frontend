@@ -1,0 +1,184 @@
+.reports-controls {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--gold-muted);
+    border-radius: 2px;
+}
+
+.reports-controls .input-group {
+    flex: 1;
+}
+
+/* Report type banner */
+.report-type-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    background: var(--gold-muted);
+    border-radius: 2px;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.report-stat {
+    background: var(--white);
+    border: 1px solid var(--gold-muted);
+    border-radius: 2px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.report-stat-value {
+    font-size: 1.5rem;
+    font-family: var(--font-display);
+    font-weight: 300;
+    color: var(--gold);
+}
+
+.report-stat-value.report-warning {
+    color: #d97706;
+}
+
+.report-stat-value.report-danger {
+    color: #dc2626;
+}
+
+/* Empty row styling */
+.empty-row {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--silver-400);
+    font-style: italic;
+}
+
+/* Stock status badges */
+.stock-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.stock-ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.stock-low {
+    background: #fef9c3;
+    color: #854d0e;
+}
+
+.stock-out {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Order / payment status badges */
+.status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    letter-spacing: 0.03em;
+}
+
+.status-pending {
+    background: #fef9c3;
+    color: #854d0e;
+}
+
+.status-confirmed {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-ready {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.status-dispatched {
+    background: #fce7f3;
+    color: #9d174d;
+}
+
+.status-delivered {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-paid {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-failed {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Customer tier badges */
+.tier-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.tier-bronze {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.tier-silver {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.tier-gold {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #78350f;
+}
+
+@media (max-width: 768px) {
+    .reports-controls {
+        flex-direction: column;
+    }
+
+    .report-summary {
+        grid-template-columns: 1fr;
+    }
+}

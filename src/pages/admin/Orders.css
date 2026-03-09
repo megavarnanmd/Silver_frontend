@@ -1,0 +1,37 @@
+.order-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+.order-detail-grid p {
+    font-size: 0.875rem;
+    margin-top: 4px;
+}
+
+.order-totals {
+    margin-top: 16px;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--gold-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 300px;
+    margin-left: auto;
+}
+
+.order-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: var(--silver-600);
+}
+
+.order-grand-total {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--accent-contrast);
+    padding-top: 6px;
+    border-top: 1px solid var(--gold-muted);
+}

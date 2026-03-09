@@ -1,0 +1,57 @@
+.products-page .page-header,
+.orders-page .page-header,
+.customers-page .page-header,
+.reports-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.products-controls,
+.orders-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.products-search,
+.orders-search {
+    flex: 1;
+    position: relative;
+}
+
+/* Delete button hover */
+.btn-delete-action:hover {
+    color: var(--status-danger) !important;
+}
+
+/* Delete Confirmation Modal */
+.delete-confirm-content {
+    text-align: center;
+    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.delete-confirm-icon {
+    color: var(--status-danger);
+}
+
+.delete-confirm-content p {
+    font-size: 0.9375rem;
+    color: var(--silver-600);
+}
+
+.delete-confirm-sku {
+    font-size: 0.8125rem !important;
+    color: var(--silver-400) !important;
+}
+
+.delete-confirm-warning {
+    font-size: 0.75rem !important;
+    color: var(--status-danger) !important;
+    font-weight: 500;
+}

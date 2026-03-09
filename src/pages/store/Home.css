@@ -1,0 +1,233 @@
+.home-page {
+    overflow: hidden;
+}
+
+/* ===== HERO ===== */
+.hero {
+    background: var(--gradient-hero);
+    padding: 100px 0 80px;
+}
+
+.hero .container {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    margin-bottom: 24px;
+    color: var(--dark);
+}
+
+.hero-title-accent {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-subtitle {
+    font-size: 0.875rem;
+    color: var(--silver-400);
+    max-width: 400px;
+    margin-bottom: 20px;
+    line-height: 1.9;
+}
+
+.hero-rate {
+    font-size: 0.875rem;
+    font-family: var(--font-mono);
+    color: var(--gold);
+    font-weight: 500;
+    padding: 8px 16px;
+    background: rgba(201, 168, 76, 0.08);
+    border: 1px solid var(--gold-muted);
+    display: inline-block;
+    margin-bottom: 36px;
+    letter-spacing: 0.5px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.hero-visual {
+    flex: 0 0 420px;
+}
+
+.hero-visual-inner {
+    width: 100%;
+    height: 420px;
+    background: var(--dark2);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-visual-inner::after {
+    content: '';
+    position: absolute;
+    inset: 16px;
+    border: 1px solid var(--gold-muted);
+    pointer-events: none;
+}
+
+.hero-logo-img {
+    width: 90%;
+    height: 90%;
+    object-fit: fill;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== FEATURES / MARQUEE ===== */
+.features {
+    padding: 0;
+    border-bottom: none;
+    background: var(--dark);
+    overflow: hidden;
+}
+
+.features-grid {
+    display: flex;
+    gap: 60px;
+    white-space: nowrap;
+    padding: 18px 40px;
+    animation: marquee 22s linear infinite;
+}
+
+.feature-item {
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold-light);
+    flex-shrink: 0;
+}
+
+.feature-item h4 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.feature-item p {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--gold);
+    white-space: nowrap;
+}
+
+/* ===== SECTIONS ===== */
+.section-featured,
+.section-new {
+    padding: 80px 0;
+}
+
+.section-featured {
+    background: var(--dark);
+}
+
+.section-featured .section-header h2 {
+    color: var(--cream);
+}
+
+.section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 48px;
+}
+
+.section-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-weight: 300;
+    color: var(--dark);
+}
+
+.section-header a {
+    font-size: 0.6875rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 3px;
+    transition: opacity 0.3s;
+}
+
+.section-header a:hover {
+    opacity: 0.6;
+}
+
+.products-grid-featured,
+.products-grid-new {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+}
+
+@media (max-width: 1024px) {
+    .hero .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        margin: 0 auto 20px;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .features-grid {
+        gap: 40px;
+    }
+
+    .products-grid-featured,
+    .products-grid-new {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 60px 0 48px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .products-grid-featured,
+    .products-grid-new {
+        grid-template-columns: 1fr;
+    }
+}

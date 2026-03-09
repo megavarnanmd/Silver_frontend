@@ -1,0 +1,841 @@
+/* ===== LUXURY SILVER JEWELLERY DESIGN SYSTEM ===== */
+/* Inspired by jewellery-shop.html — warm gold/cream/dark palette */
+
+/* --- CSS Custom Properties --- */
+:root {
+  /* Primary Palette */
+  --gold: #C9A84C;
+  --gold-light: #E8D5A0;
+  --gold-muted: rgba(201, 168, 76, 0.2);
+  --cream: #F8F4EC;
+  --cream-dark: #F0E8D8;
+  --dark: #1A1612;
+  --dark2: #2C2520;
+  --dark3: #3A2E25;
+  --text: #3A2E25;
+
+  /* Silver tones (kept for compatibility, remapped to warm) */
+  --silver-50: #FAF8F4;
+  --silver-100: #F0EDE6;
+  --silver-200: #E0D8CC;
+  --silver-400: #8A8A8A;
+  --silver-600: #5C5248;
+  --silver-900: #1A1612;
+
+  --white: #ffffff;
+  --black: #0d0f14;
+
+  /* Accents (remapped) */
+  --accent-silver: #C0C0C0;
+  --accent-contrast: #1A1612;
+  --accent-rate: #C9A84C;
+
+  /* Status */
+  --status-success: #2d6a4f;
+  --status-warning: #b5602a;
+  --status-danger: #8b1a1a;
+  --status-info: #7B6B3A;
+
+  /* Loyalty Tiers */
+  --tier-bronze: #cd7f32;
+  --tier-silver: #8A8A8A;
+  --tier-gold: #C9A84C;
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(160deg, #F8F4EC 0%, #F0E8D8 60%, #E8D5A0 100%);
+  --gradient-silver: linear-gradient(135deg, #FAF8F4 0%, #E8D5A0 100%);
+  --gradient-rate-bar: linear-gradient(90deg, #1A1612 0%, #2C2520 100%);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Tenor Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Shadows — warm-tinted */
+  --shadow-sm: 0 1px 3px rgba(26, 22, 18, 0.06);
+  --shadow-md: 0 4px 16px rgba(26, 22, 18, 0.08);
+  --shadow-lg: 0 8px 32px rgba(26, 22, 18, 0.12);
+  --shadow-gold: 0 8px 32px rgba(201, 168, 76, 0.08);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease-out;
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--text);
+  background-color: var(--cream);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--dark);
+}
+
+h1 {
+  font-size: 3rem;
+  font-weight: 300;
+}
+
+h2 {
+  font-size: 2.25rem;
+  font-weight: 300;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+h4 {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+h5 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* --- Mono (for SKUs, prices, rates) --- */
+.mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--dark);
+  color: var(--cream);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--gold);
+  color: var(--dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(58, 46, 37, 0.3);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.btn-danger {
+  background-color: var(--status-danger);
+  color: var(--white);
+}
+
+.btn-danger:hover:not(:disabled) {
+  opacity: 0.9;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--silver-400);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--silver-100);
+  color: var(--dark);
+}
+
+.btn-sm {
+  padding: 7px 16px;
+  font-size: 0.625rem;
+  letter-spacing: 2px;
+}
+
+.btn-lg {
+  padding: 16px 36px;
+  font-size: 0.75rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-icon {
+  padding: 8px;
+  border-radius: 0;
+}
+
+/* --- Inputs --- */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-label {
+  font-size: 0.625rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--silver-600);
+}
+
+.input-field {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  padding: 12px 16px;
+  border: 1px solid var(--silver-200);
+  border-radius: 0;
+  color: var(--dark);
+  background: var(--white);
+  transition: border-color var(--transition-base);
+  outline: none;
+  width: 100%;
+}
+
+.input-field:focus {
+  border-color: var(--gold);
+}
+
+.input-field::placeholder {
+  color: var(--silver-400);
+}
+
+.input-error {
+  border-color: var(--status-danger);
+}
+
+.input-error-text {
+  font-size: 0.75rem;
+  color: var(--status-danger);
+  margin-top: 2px;
+}
+
+/* --- Tables --- */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table thead th {
+  background-color: var(--dark);
+  color: var(--gold-light);
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  padding: 14px 16px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.data-table tbody td {
+  padding: 14px 16px;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--silver-200);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: var(--silver-50);
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--silver-100);
+  transition: background-color var(--transition-fast);
+}
+
+/* --- Status Badges --- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 0.5625rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.badge-success {
+  background-color: rgba(45, 106, 79, 0.1);
+  color: var(--status-success);
+}
+
+.badge-warning {
+  background-color: rgba(181, 96, 42, 0.1);
+  color: var(--status-warning);
+}
+
+.badge-danger {
+  background-color: rgba(139, 26, 26, 0.1);
+  color: var(--status-danger);
+}
+
+.badge-info {
+  background-color: rgba(201, 168, 76, 0.1);
+  color: var(--gold);
+}
+
+/* Tier Badges */
+.badge-bronze {
+  background-color: rgba(205, 127, 50, 0.12);
+  color: var(--tier-bronze);
+}
+
+.badge-silver {
+  background-color: rgba(192, 192, 192, 0.15);
+  color: var(--silver-400);
+}
+
+.badge-gold {
+  background-color: rgba(201, 168, 76, 0.12);
+  color: var(--gold);
+}
+
+/* --- KPI Cards --- */
+.kpi-card {
+  background: var(--white);
+  border: 1px solid var(--gold-muted);
+  border-radius: 0;
+  padding: 28px;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.kpi-card:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.kpi-card-label {
+  font-size: 0.625rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--silver-600);
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  margin-bottom: 10px;
+}
+
+.kpi-card-value {
+  font-size: 2.75rem;
+  font-family: var(--font-display);
+  font-weight: 300;
+  color: var(--dark);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.kpi-card-trend {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kpi-trend-up {
+  color: var(--status-success);
+}
+
+.kpi-trend-down {
+  color: var(--status-danger);
+}
+
+/* --- Modal --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 22, 18, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn var(--transition-base) ease-out;
+}
+
+.modal-content {
+  background: var(--white);
+  border-radius: 0;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalIn var(--transition-base) ease-out;
+  border: 1px solid var(--gold-muted);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--gold-muted);
+}
+
+.modal-header h3 {
+  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.modal-body {
+  padding: 28px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 28px;
+  border-top: 1px solid var(--gold-muted);
+}
+
+/* --- Drawer (Cart) --- */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 22, 18, 0.6);
+  z-index: 999;
+  animation: fadeIn var(--transition-base) ease-out;
+}
+
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 420px;
+  max-width: 90vw;
+  background: var(--cream);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  animation: slideInRight 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  border-left: 1px solid var(--gold-muted);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--gold-muted);
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px;
+}
+
+.drawer-footer {
+  padding: 20px 28px;
+  border-top: 1px solid var(--gold-muted);
+}
+
+/* --- Silver Rate Bar --- */
+.rate-bar {
+  background: var(--gradient-rate-bar);
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: var(--gold-light);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.rate-bar .rate-value {
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.rate-bar .rate-source {
+  font-size: 0.5625rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.6;
+  padding: 2px 8px;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: 0;
+}
+
+.rate-bar .rate-updated {
+  font-size: 0.6875rem;
+  opacity: 0.5;
+}
+
+/* --- Skeleton Loading --- */
+.skeleton {
+  background: linear-gradient(90deg, var(--silver-100) 25%, var(--silver-50) 50%, var(--silver-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 0;
+}
+
+.skeleton-text {
+  height: 14px;
+  margin-bottom: 8px;
+}
+
+.skeleton-title {
+  height: 24px;
+  width: 60%;
+  margin-bottom: 12px;
+}
+
+.skeleton-card {
+  height: 280px;
+}
+
+/* --- Layout Utilities --- */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.page-content {
+  padding: var(--space-xl) 0;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.gap-xs {
+  gap: var(--space-xs);
+}
+
+.gap-sm {
+  gap: var(--space-sm);
+}
+
+.gap-md {
+  gap: var(--space-md);
+}
+
+.gap-lg {
+  gap: var(--space-lg);
+}
+
+.gap-xl {
+  gap: var(--space-xl);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Animations / Keyframes --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+.animate-slide-up {
+  animation: slideUp 300ms ease-out both;
+}
+
+/* Staggered entrance delays */
+.stagger-1 {
+  animation-delay: 0ms;
+}
+
+.stagger-2 {
+  animation-delay: 60ms;
+}
+
+.stagger-3 {
+  animation-delay: 120ms;
+}
+
+.stagger-4 {
+  animation-delay: 180ms;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .grid-4,
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 0 var(--space-md);
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .drawer-panel {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .rate-bar {
+    font-size: 0.75rem;
+    gap: 8px;
+  }
+}
+
+/* --- Scrollbar --- Gold on Cream */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-light);
+}

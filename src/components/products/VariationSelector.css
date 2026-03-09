@@ -1,0 +1,55 @@
+.variation-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.variation-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.variation-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--silver-600);
+}
+
+.variation-controls {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--gold-muted);
+    border-radius: 2px;
+    overflow: hidden;
+    width: fit-content;
+}
+
+.variation-option {
+    padding: 8px 16px;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    background: var(--white);
+    border: none;
+    border-right: 1px solid var(--gold-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    color: var(--silver-600);
+}
+
+.variation-option:last-child {
+    border-right: none;
+}
+
+.variation-option:hover {
+    background: var(--silver-50);
+    color: var(--gold);
+}
+
+.variation-option.active {
+    background: var(--dark);
+    color: var(--gold);
+}
